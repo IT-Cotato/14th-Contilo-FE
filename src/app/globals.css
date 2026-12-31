@@ -18,9 +18,9 @@
   --color-red-50: #fef2f2;
   --color-red-500: #ef4444;
   --color-green-50: #f0fdf4;
-  --color-green-500: #22c55e;
+  --color-green-500: #15a349;
   --color-yellow-50: #fefce8;
-  --color-yellow-500: #eab308;
+  --color-yellow-500: #c89c12;
 
   /* Color - Semantic */
   --color-brand-primary: var(--color-primary-500);
@@ -37,11 +37,11 @@
   --color-border-default: var(--color-gray-100);
   --color-border-darker: var(--color-gray-200);
   --color-border-focus: var(--color-primary-500);
-  --color-success: #15a349;
+  --color-success: var(--color-green-500);
   --color-success-bg: var(--color-green-50);
   --color-error: var(--color-red-500);
   --color-error-bg: var(--color-red-50);
-  --color-warning: #c89c12;
+  --color-warning: var(--color-yellow-500);
   --color-warning-bg: var(--color-yellow-50);
 
   /* Typography */
