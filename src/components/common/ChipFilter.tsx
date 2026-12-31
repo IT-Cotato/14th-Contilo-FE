@@ -5,7 +5,7 @@ export interface ChipFilterProps extends Omit<
   "children"
 > {
   label: string;
-  selected?: boolean;
+  isSelected?: boolean;
 }
 
 const BASE_STYLE =
@@ -16,7 +16,7 @@ const SELECTED_STYLE = "border-brand-primary bg-primary-50 text-brand-primary";
 
 export default function ChipFilter({
   label,
-  selected = false,
+  isSelected = false,
   type = "button",
   className = "",
   ...props
@@ -24,10 +24,10 @@ export default function ChipFilter({
   return (
     <button
       type={type}
-      aria-pressed={selected}
+      aria-pressed={isSelected}
       className={[
         BASE_STYLE,
-        selected ? SELECTED_STYLE : DEFAULT_STYLE,
+        isSelected ? SELECTED_STYLE : DEFAULT_STYLE,
         className,
       ]
         .filter(Boolean)
