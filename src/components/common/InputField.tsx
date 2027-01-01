@@ -26,7 +26,7 @@ const CONTROL_STYLE =
   "block w-full rounded-sm px-16 text-b1 outline-hidden read-only:bg-bg-subtle read-only:text-text-tertiary disabled:cursor-not-allowed disabled:bg-bg-subtle disabled:text-text-secondary disabled:inset-ring-1 disabled:inset-ring-border-darker disabled:placeholder:text-text-secondary";
 
 const DEFAULT_STYLE =
-  "bg-bg-default text-text-primary inset-ring-1 inset-ring-border-darker placeholder:text-text-disabled focus:inset-ring-[1.5px] focus:inset-ring-[#ffbeaa]";
+  "bg-bg-default text-text-primary inset-ring-1 inset-ring-border-darker placeholder:text-text-disabled focus:inset-ring-[1.5px] focus:inset-ring-border-focus";
 
 const ERROR_STYLE =
   "bg-bg-default text-text-secondary inset-ring-[1.5px] inset-ring-error placeholder:text-text-secondary";

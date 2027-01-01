@@ -32,7 +32,7 @@ export default function TextArea({
       {({ className: controlStyle, ...controlProps }) => (
         <>
           <textarea
-            className={`${controlStyle} field-sizing-content min-h-102 resize-none py-12 ${icon ? "pr-48" : ""}`}
+            className={`${controlStyle} field-sizing-content min-h-102 resize-none ${count ? "pt-12 pb-32" : "py-12"} ${icon ? "pr-48" : ""}`}
             {...controlProps}
             {...props}
           />
