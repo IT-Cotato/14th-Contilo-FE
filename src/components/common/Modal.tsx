@@ -138,7 +138,7 @@ export default function Modal({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       className={[
-        "m-auto max-h-[calc(100dvh-32px)] max-w-[calc(100%-32px)] overflow-hidden rounded-lg border-0 bg-bg-default p-0 shadow-lg not-open:hidden backdrop:bg-[rgba(0,0,0,0.4)] md:max-h-[calc(100vh-96px)]",
+        "m-auto max-h-[calc(100dvh-32px)] max-w-[calc(100%-32px)] overflow-hidden rounded-lg border-0 bg-bg-default p-0 shadow-lg not-open:hidden backdrop:bg-[rgba(0,0,0,0.4)] backdrop:backdrop-blur-[2px] md:max-h-[calc(100vh-96px)]",
         SIZE_STYLES[size],
         className,
       ]

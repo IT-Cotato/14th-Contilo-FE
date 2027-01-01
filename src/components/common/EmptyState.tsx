@@ -24,7 +24,7 @@ export default function EmptyState({
       <div className="flex w-full flex-col items-center gap-8 wrap-anywhere">
         <p className="text-s2 text-text-primary">{title}</p>
         {description && (
-          <p className="text-b2 text-text-secondary">{description}</p>
+          <p className="text-b2 text-text-tertiary">{description}</p>
         )}
       </div>
       {action && (

@@ -14,12 +14,10 @@ export type DropdownProfileProps = DropdownProfileBaseProps &
     | {
         isConnected: true;
         instagramId: string;
-        onConnectInstagram?: never;
       }
     | {
         isConnected: false;
         instagramId?: never;
-        onConnectInstagram: () => void;
       }
   );
 
@@ -36,7 +34,7 @@ export default function DropdownProfile(props: DropdownProfileProps) {
         BASE_STYLE,
         props.isConnected
           ? "min-w-[min(100%,173px)]"
-          : "min-w-[min(100%,128px)]",
+          : "min-w-[min(100%,117px)]",
         className,
       ]
         .filter(Boolean)
@@ -57,12 +55,6 @@ export default function DropdownProfile(props: DropdownProfileProps) {
       </div>
 
       <div className="flex flex-col gap-4">
-        {!props.isConnected && (
-          <ButtonDropdown
-            label="인스타 연동"
-            onClick={props.onConnectInstagram}
-          />
-        )}
         <ButtonDropdown label="계정 설정" onClick={onOpenSettings} />
         <ButtonDropdown label="로그아웃" onClick={onLogout} />
       </div>

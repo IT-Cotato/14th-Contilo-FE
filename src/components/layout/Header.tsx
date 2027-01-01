@@ -43,13 +43,6 @@ export default function Header({
     };
   }
 
-  const panelProps = profile.isConnected
-    ? profile
-    : {
-        ...profile,
-        onConnectInstagram: closeOnSelect(profile.onConnectInstagram),
-      };
-
   return (
     <header
       className={[BASE_STYLE, type === "detail" ? "pl-32" : "pl-48", className]
@@ -70,7 +63,7 @@ export default function Header({
       )}
       <h1 className="min-w-32 flex-1 truncate text-s1">{title}</h1>
 
-      <div className="relative flex min-w-0 items-center gap-20">
+      <div className="relative flex min-w-0 items-center gap-20 self-stretch">
         <Button
           variant="outline"
           color="black"
@@ -106,9 +99,9 @@ export default function Header({
 
           <div ref={panelRef} id={panelId} hidden={!isOpen}>
             <DropdownProfile
-              {...panelProps}
+              {...profile}
               className={[
-                "absolute top-full right-0 z-50 mt-4",
+                "absolute top-[calc(100%+1px)] right-0 z-50 mt-8",
                 profile.className,
               ]
                 .filter(Boolean)
