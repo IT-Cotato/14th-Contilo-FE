@@ -34,7 +34,7 @@ export default function StepItem({
       className={[
         BASE_STYLE,
         isSelected
-          ? "bg-brand-primary text-text-inverse"
+          ? "bg-primary-600 text-text-inverse"
           : "bg-gray-100 text-text-primary",
         className,
       ]

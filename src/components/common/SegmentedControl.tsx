@@ -17,7 +17,7 @@ export interface SegmentedControlProps {
 }
 
 const BASE_STYLE =
-  "inline-flex w-fit items-center gap-4 rounded-sm bg-gray-100 p-4";
+  "inline-flex w-fit items-center gap-4 rounded-sm bg-gray-200 p-4";
 
 export default function SegmentedControl({
   items,
