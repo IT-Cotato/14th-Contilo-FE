@@ -32,7 +32,7 @@ const BASE_STYLE =
 const WIDTH_TRANSITION =
   "transition-[width] duration-normal ease-in-out motion-reduce:transition-none";
 const TOGGLE_STYLE =
-  "focus-visible:outline-2 focus-visible:outline-border-focus motion-reduce:transition-none";
+  "focus-visible:outline-2 focus-visible:outline-focus-ring motion-reduce:transition-none";
 
 function normalizePath(href: string) {
   return href.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
