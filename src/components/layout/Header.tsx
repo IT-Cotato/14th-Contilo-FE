@@ -23,7 +23,7 @@ export type HeaderProps = HeaderBaseProps &
 const BASE_STYLE =
   "flex h-64 w-full shrink-0 items-center gap-12 border-b border-border-default bg-bg-default pr-48 text-text-primary";
 const FOCUS_STYLE =
-  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus";
+  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring";
 
 export default function Header({
   title,

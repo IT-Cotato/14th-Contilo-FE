@@ -15,7 +15,7 @@ export interface NavItemProps extends Omit<
 }
 
 const BASE_STYLE =
-  "relative inline-flex h-52 shrink-0 items-center gap-16 rounded-md p-16 text-s2 whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus";
+  "relative inline-flex h-52 shrink-0 items-center gap-16 rounded-md p-16 text-s2 whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring";
 const DEFAULT_STYLE = "text-text-primary hover:bg-bg-subtle";
 const ACTIVE_STYLE = "bg-primary-50 text-brand-hover";
 
