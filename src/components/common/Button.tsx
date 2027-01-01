@@ -75,7 +75,7 @@ const TEXT_BUTTON_STYLES: Record<ButtonSize, string> = {
 };
 
 const ICON_ONLY_STYLES: Record<ButtonSize, string> = {
-  xl: "size-52",
+  xl: "size-55",
   l: "size-48",
   m: "size-40",
   s: "size-32",

@@ -5,6 +5,9 @@
   --color-*: initial;
   --color-primary-50: #fff2ee;
   --color-primary-100: #ffe0d6;
+  --color-primary-200: #ffbeaa;
+  --color-primary-300: #ff9b7f;
+  --color-primary-400: #ff7953;
   --color-primary-500: #ff5627;
   --color-primary-600: #e04316;
   --color-gray-0: #ffffff;
@@ -36,7 +39,8 @@
   --color-bg-disabled: var(--color-gray-100);
   --color-border-default: var(--color-gray-100);
   --color-border-darker: var(--color-gray-200);
-  --color-border-focus: var(--color-primary-500);
+  --color-border-focus: var(--color-primary-200);
+  --color-focus-ring: var(--color-primary-500);
   --color-success: var(--color-green-500);
   --color-success-bg: var(--color-green-50);
   --color-error: var(--color-red-500);
