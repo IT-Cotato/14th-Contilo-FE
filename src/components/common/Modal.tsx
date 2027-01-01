@@ -8,16 +8,16 @@ export type ModalSize = "sm" | "md" | "lg" | "xl";
 export type ModalCloseReason = "closeButton" | "backdrop" | "escape";
 
 export interface ModalProps {
-  open: boolean;
+  isOpen: boolean;
   onClose: (reason: ModalCloseReason) => void;
   title: string;
   description?: string;
   size?: ModalSize;
-  showCloseButton?: boolean;
+  hasCloseButton?: boolean;
   children: ReactNode;
   footer?: ReactNode;
-  closeOnBackdropClick?: boolean;
-  closeOnEscape?: boolean;
+  canCloseOnBackdropClick?: boolean;
+  canCloseOnEscape?: boolean;
   initialFocusRef?: RefObject<HTMLElement | null>;
   className?: string;
 }
@@ -82,16 +82,16 @@ function isBackdrop(event: MouseEvent<HTMLDialogElement>) {
 }
 
 export default function Modal({
-  open,
+  isOpen,
   onClose,
   title,
   description,
   size = "sm",
-  showCloseButton = false,
+  hasCloseButton = false,
   children,
   footer,
-  closeOnBackdropClick = false,
-  closeOnEscape = true,
+  canCloseOnBackdropClick = false,
+  canCloseOnEscape = true,
   initialFocusRef,
   className = "",
 }: ModalProps) {
@@ -113,7 +113,7 @@ export default function Modal({
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
-    if (!open || !dialog) return;
+    if (!isOpen || !dialog) return;
 
     dialog.showModal();
     const unlockPageScroll = lockPageScroll();
@@ -124,12 +124,12 @@ export default function Modal({
       dialog.close();
       unlockPageScroll();
     };
-  }, [open]);
+  }, [isOpen]);
 
   function handleEscape(event: SyntheticEvent<HTMLDialogElement>) {
     if (event.defaultPrevented) return;
     event.preventDefault();
-    if (closeOnEscape) onClose("escape");
+    if (canCloseOnEscape) onClose("escape");
   }
 
   return (
@@ -138,7 +138,7 @@ export default function Modal({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       className={[
-        "m-auto max-h-[calc(100dvh-32px)] max-w-[calc(100%-32px)] overflow-auto rounded-lg border-0 bg-bg-default p-0 shadow-lg not-open:hidden backdrop:bg-[rgba(0,0,0,0.4)]",
+        "m-auto max-h-[calc(100dvh-32px)] max-w-[calc(100%-32px)] overflow-hidden rounded-lg border-0 bg-bg-default p-0 shadow-lg not-open:hidden backdrop:bg-[rgba(0,0,0,0.4)] md:max-h-[calc(100vh-96px)]",
         SIZE_STYLES[size],
         className,
       ]
@@ -159,15 +159,18 @@ export default function Modal({
       }}
       onCancel={handleEscape}
       onClose={(event) => {
-        // 브라우저가 취소할 수 없는 닫기 요청을 처리한 경우에도 open을 따른다.
-        if (open && !event.currentTarget.open) event.currentTarget.showModal();
+        // 브라우저가 취소할 수 없는 닫기 요청을 처리한 경우에도 isOpen을 따른다.
+        if (isOpen && !event.currentTarget.open) {
+          event.currentTarget.showModal();
+        }
       }}
       onPointerDownCapture={(event) => {
-        startedOnBackdrop.current = closeOnBackdropClick && isBackdrop(event);
+        startedOnBackdrop.current =
+          canCloseOnBackdropClick && isBackdrop(event);
       }}
       onClick={(event) => {
         if (
-          closeOnBackdropClick &&
+          canCloseOnBackdropClick &&
           startedOnBackdrop.current &&
           isBackdrop(event)
         ) {
@@ -176,33 +179,44 @@ export default function Modal({
         startedOnBackdrop.current = false;
       }}
     >
-      <div className="relative p-32 wrap-anywhere">
+      {/* 낮은 화면에서도 고정 영역 사이에 본문 스크롤 공간을 확보한다. */}
+      <div className="relative flex max-h-[inherit] flex-col p-32 wrap-anywhere [@media(max-height:360px)]:py-12">
         <h2
           id={titleId}
-          className={["text-h3 text-text-primary", showCloseButton && "pr-32"]
+          className={[
+            "shrink-0 text-h3 text-text-primary",
+            hasCloseButton && "pr-32",
+          ]
             .filter(Boolean)
             .join(" ")}
         >
           {title}
         </h2>
-        {showCloseButton && (
+        {hasCloseButton && (
           <button
             type="button"
             aria-label="닫기"
-            className="absolute top-24 right-24 flex size-32 cursor-pointer items-center justify-center text-text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus"
+            className="absolute top-24 right-24 flex size-32 cursor-pointer items-center justify-center text-text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus [@media(max-height:360px)]:top-12"
             onClick={() => onClose("closeButton")}
           >
             <XIcon size={24} strokeWidth={1.75} aria-hidden="true" />
           </button>
         )}
         {description && (
-          <p id={descriptionId} className="mt-8 text-b2 text-text-secondary">
+          <p
+            id={descriptionId}
+            className="mt-8 shrink-0 text-b2 text-text-secondary"
+          >
             {description}
           </p>
         )}
-        <div className="mt-24">{children}</div>
+        <div className="mt-24 min-h-0 overflow-y-auto overscroll-contain [@media(max-height:360px)]:mt-8">
+          {children}
+        </div>
         {footer && (
-          <div className="mt-32 flex flex-wrap justify-end gap-8">{footer}</div>
+          <div className="mt-32 flex shrink-0 flex-wrap justify-end gap-8 [@media(max-height:360px)]:mt-8">
+            {footer}
+          </div>
         )}
       </div>
     </dialog>
