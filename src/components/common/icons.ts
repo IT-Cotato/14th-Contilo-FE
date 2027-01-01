@@ -24,6 +24,7 @@ export { MoreH as MoreHIcon } from "reicon-react/icons/MoreH";
 export { Add as PlusIcon } from "reicon-react/icons/Add";
 export { AddSquare as PlusSquareIcon } from "reicon-react/icons/AddSquare";
 export { Restart as RestartIcon } from "reicon-react/icons/Restart";
+export { Search4 as Search4Icon } from "reicon-react/icons/Search4";
 export { SidebarLeft2 as SidebarLeft2Icon } from "reicon-react/icons/SidebarLeft2";
 export { Trash5 as Trash3Icon } from "reicon-react/icons/Trash5";
 export { AlertTriangle as TriangleWarningIcon } from "reicon-react/icons/AlertTriangle";
