@@ -196,7 +196,7 @@ export default function Modal({
           <button
             type="button"
             aria-label="닫기"
-            className="absolute top-24 right-24 flex size-32 cursor-pointer items-center justify-center text-text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus [@media(max-height:360px)]:top-12"
+            className="absolute top-24 right-24 flex size-32 cursor-pointer items-center justify-center text-text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring [@media(max-height:360px)]:top-12"
             onClick={() => onClose("closeButton")}
           >
             <XIcon size={24} strokeWidth={1.75} aria-hidden="true" />
