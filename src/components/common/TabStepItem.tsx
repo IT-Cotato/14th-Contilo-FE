@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, MouseEventHandler } from "react";
 
-export interface StepItemProps extends Omit<
+export interface TabStepItemProps extends Omit<
   ComponentPropsWithRef<"button">,
   "children" | "onClick" | "title"
 > {
@@ -16,7 +16,7 @@ const BASE_STYLE =
 const NUMBER_STYLE =
   "inline-flex size-16 shrink-0 items-center justify-center rounded-full text-c2";
 
-export default function StepItem({
+export default function TabStepItem({
   step,
   title,
   count,
@@ -25,7 +25,7 @@ export default function StepItem({
   type = "button",
   className = "",
   ...props
-}: StepItemProps) {
+}: TabStepItemProps) {
   return (
     <button
       type={type}

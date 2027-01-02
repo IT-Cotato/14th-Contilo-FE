@@ -1,11 +1,13 @@
 import { useId, type ReactNode } from "react";
-import InputMessage, { type InputMessageType } from "./InputMessage";
+import InputMessageAtomic, {
+  type InputMessageAtomicType,
+} from "./InputMessageAtomic";
 
 export interface InputFieldProps {
   label?: string;
   hint?: string;
   alert?: string;
-  alertType?: Exclude<InputMessageType, "hint">;
+  alertType?: Exclude<InputMessageAtomicType, "hint">;
   isError?: boolean;
 }
 
@@ -55,7 +57,7 @@ export default function InputField({
           {label}
         </label>
       )}
-      {hint && <InputMessage id={hintId}>{hint}</InputMessage>}
+      {hint && <InputMessageAtomic id={hintId}>{hint}</InputMessageAtomic>}
       <div className="relative">
         {children({
           id: controlId,
@@ -66,9 +68,9 @@ export default function InputField({
         })}
       </div>
       {alert && (
-        <InputMessage id={alertId} type={alertType}>
+        <InputMessageAtomic id={alertId} type={alertType}>
           {alert}
-        </InputMessage>
+        </InputMessageAtomic>
       )}
     </div>
   );

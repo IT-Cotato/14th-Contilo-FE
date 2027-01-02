@@ -35,7 +35,7 @@ export default function ControlLabel({
   return (
     <label
       className={[
-        "group/control inline-flex cursor-pointer items-start gap-16 has-disabled:cursor-not-allowed",
+        "group/control inline-flex cursor-pointer items-center gap-8 has-disabled:cursor-not-allowed",
         className,
       ]
         .filter(Boolean)
