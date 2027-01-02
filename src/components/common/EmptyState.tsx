@@ -33,7 +33,7 @@ export default function EmptyState({
           color="black"
           size="m"
           onClick={action.onClick}
-          className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-primary"
+          className="focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring focus-visible:transition-[color,background-color]"
         >
           {action.label}
         </Button>

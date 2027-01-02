@@ -14,7 +14,7 @@ export interface ToastProps {
 const BASE_STYLE =
   "inline-flex w-fit max-w-full flex-wrap items-center gap-12 rounded-xl bg-gray-900 px-24 py-12 text-text-inverse shadow-[0_8px_24px_rgba(0,0,0,0.24)]";
 const ACTION_STYLE =
-  "min-h-40 max-w-full cursor-pointer rounded-lg bg-gray-700 px-24 py-12 text-center text-button-s wrap-anywhere focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-inverse";
+  "min-h-40 max-w-full cursor-pointer rounded-lg bg-gray-700 px-24 py-12 text-center text-button-s wrap-anywhere focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 export default function Toast({
   title,

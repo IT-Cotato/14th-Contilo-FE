@@ -12,7 +12,7 @@ export interface SegmentProps extends Omit<
 }
 
 const BASE_STYLE =
-  "inline-flex items-center justify-center rounded-xs px-12 py-4 text-b2 whitespace-nowrap text-text-primary peer-enabled:cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-text-primary";
+  "inline-flex items-center justify-center rounded-xs px-12 py-4 text-b2 whitespace-nowrap text-text-primary peer-enabled:cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-focus-ring";
 
 export default function Segment({
   label,
@@ -39,7 +39,9 @@ export default function Segment({
       <span
         className={[
           BASE_STYLE,
-          isSelected ? "bg-bg-default shadow-sm" : "bg-transparent",
+          isSelected
+            ? "bg-bg-default shadow-sm"
+            : "bg-transparent peer-focus-visible:inset-ring-4 peer-focus-visible:inset-ring-gray-900",
         ].join(" ")}
       >
         {label}

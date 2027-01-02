@@ -12,7 +12,7 @@ export interface TabStepItemProps extends Omit<
 }
 
 const BASE_STYLE =
-  "flex h-56 w-full items-center rounded-l-md p-16 text-left enabled:cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-text-primary";
+  "flex h-56 w-full items-center rounded-l-md p-16 text-left enabled:cursor-pointer focus-visible:inset-ring-4 focus-visible:inset-ring-gray-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring";
 const NUMBER_STYLE =
   "inline-flex size-16 shrink-0 items-center justify-center rounded-full text-c2";
 
