@@ -38,8 +38,7 @@ const BASE_STYLE =
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
   filled: "disabled:bg-bg-disabled",
-  outline:
-    "inset-ring-[1.5px] disabled:inset-ring-1 disabled:inset-ring-border-darker",
+  outline: "inset-ring-[1.5px] disabled:inset-ring-border-darker",
   clear: "",
 };
 

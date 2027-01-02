@@ -2,32 +2,32 @@ import type { ComponentPropsWithRef } from "react";
 import type { IconComponent } from "reicon-react/createIcon";
 import { CheckCircleIcon, InfoCircleIcon, XCircleIcon } from "./icons";
 
-export type InputMessageType = "hint" | "error" | "success" | "info";
+export type InputMessageAtomicType = "hint" | "error" | "success" | "info";
 
-export interface InputMessageProps extends ComponentPropsWithRef<"p"> {
-  type?: InputMessageType;
+export interface InputMessageAtomicProps extends ComponentPropsWithRef<"p"> {
+  type?: InputMessageAtomicType;
 }
 
-const TYPE_STYLES: Record<InputMessageType, string> = {
+const TYPE_STYLES: Record<InputMessageAtomicType, string> = {
   hint: "text-text-tertiary",
   error: "text-error",
   success: "text-success",
   info: "text-text-tertiary",
 };
 
-const ICONS: Record<InputMessageType, IconComponent | null> = {
+const ICONS: Record<InputMessageAtomicType, IconComponent | null> = {
   hint: null,
   error: XCircleIcon,
   success: CheckCircleIcon,
   info: InfoCircleIcon,
 };
 
-export default function InputMessage({
+export default function InputMessageAtomic({
   type = "hint",
   className = "",
   children,
   ...props
-}: InputMessageProps) {
+}: InputMessageAtomicProps) {
   const Icon = ICONS[type];
 
   return (
